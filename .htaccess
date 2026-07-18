@@ -1,0 +1,17 @@
+# Redirect all traffic to Node.js app
+DirectoryIndex disabled
+
+RewriteEngine On
+
+# Serve static files directly
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# Serve static files from .next/static
+RewriteRule ^_next/static/(.*)$ .next/static/$1 [L]
+
+# Serve static files from public
+RewriteRule ^(.*)$ public/$1 [L]
+
+# Proxy all other requests to Node.js
+RewriteRule ^(.*)$ http://127.0.0.1:%{ENV:PORT}/$1 [P,L]
